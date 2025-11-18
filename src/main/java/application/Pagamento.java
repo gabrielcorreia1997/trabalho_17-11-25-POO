@@ -3,29 +3,29 @@ package application;
 import java.time.LocalDateTime;
 import java.util.UUID;
 
-import lombok.AcessLevel;
+import lombok.AccessLevel;
 import lombok.Getter;
 import lombok.Setter;
 
 @Getter
-public class Pagamento {
+public abstract class Pagamento {
     private String idTransacao;
     private double valor;
     private LocalDateTime dataHora;
     private String descricao;
-    @Setter(AcessLevel.PROTECTED)
+    @Setter(AccessLevel.PROTECTED)
     private String status;
 
-    public void exibirDetalhesPagamento(){
-        System.out.println("---Detalhes do Pagamento ---");
+    public void exibirDetalhesPagamento() {
+        System.out.println("--- Detalhes do Pagamento ---");
         System.out.println("ID: " + this.idTransacao);
         System.out.println("Valor: R$ " + this.valor);
         System.out.println("Data/Hora: " + this.dataHora);
         System.out.println("Descrição: " + this.descricao);
-        System.out.println("Status: " + this.status);        
+        System.out.println("Status: " + this.status);
     }
 
-    private String gerarIdUnico(){
+    private String gerarIdUnico() {
         return "TRA-" + UUID.randomUUID().toString().toUpperCase();
     }
 
@@ -37,9 +37,9 @@ public class Pagamento {
         this.status = "Pendente";
     }
 
-//    protected void setStatus(String status) {
-//        this.status = status;
-//    }
+    // protected void setStatus(String status) {
+    //     this.status = status;
+    // }
 
     public abstract boolean autenticar();
     public abstract boolean validarDados();
